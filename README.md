@@ -1,2 +1,24 @@
-# Agentic-Table-Join
-This helps to determine which columns are joinable given two columns using AI agents
+# Agentic-Table-Join<br>
+Determine which columns are joinable given two tables in HDFS using AI agents keeping reproducibility of outputs as the main focus <br>
+Technologies used: PySpark, LangGraph,LangChain,SQLite<br>
+Have series of schema and value matching techniques exposed as tools (Pyspark operations) to the LLM.<br>
+The LLM sees the data profiles of each column and decides which schema matching method to be called, later decides on the value matching technique, finally gives a series of joinable columns reasoning on the outputs of the tools<br>
+Design decisions:<br>
+1. To enforce the ordering used LangGraph to model this pipeline as separate nodes :<br>
+Order: creating profiles-> cheap schema methods-> based on coverage of columns- decide to use costlier schema methods like embedding similarity->value matching-> final output.<br>
+This avoids greedy batching of tool calls.<br>
+2. To curb hallucination and ensure better reproducibility <br>:
+The final LLM output includes reason before giving the joinable column names (structured chain of reason) <br>
+Further, this is restricted to boolean fields like:<br>
+JUDGMENT_FIELDS = [<br>
+    "names_suggest_same_entity", (based on embeddings/column names)<br>
+    "sample_values_look_same_domain", (based on sample values in the profile)<br>
+    "value_overlap_supports_join", (based on value matching scores)<br>
+    "join_cardinality_is_sane", (based on distinct ratio,value matching scores, join should be meaningful)<br>
+]<br>
+Improvements in reproducibility rates:
+
+
+
+
+
