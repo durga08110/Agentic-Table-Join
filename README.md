@@ -18,9 +18,11 @@ JUDGMENT_FIELDS = [<br>
 ]<br><br>
 Improvements in reproducibility rates:<br>
 1. Without pointers 1 and 2, the reproducibility in the outputs: 75%
-2. With the changes done,reproducibility rates are about 92-93 % <br><br>
+2. With the changes done,reproducibility rates are about 90 % <br><br>
 
 To run the tool: run main.py (after completing setup, view setup folder)
+Tested the model against: biomedical datasets from NYU VIDA's data-harmonization-benchmark
+Embeddings model used: BAAI/bge-large-en-v1.5 (since tested this specifically with biomedical data)
 
 
 
