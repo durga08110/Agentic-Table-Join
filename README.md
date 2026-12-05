@@ -1,6 +1,6 @@
 # Agentic-Table-Join<br>
 Determine which columns are joinable given two tables in HDFS using AI agents keeping reproducibility of outputs as the main focus <br>
-Technologies used: PySpark, LangGraph,LangChain,SQLite<br><br>
+Technologies used: PySpark, LangGraph,LangChain<br><br>
 Have series of schema and value matching techniques exposed as tools (Pyspark operations) to the LLM.<br>
 The LLM sees the data profiles of each column and decides which schema matching method to be called, later decides on the value matching technique, finally gives a series of joinable columns reasoning on the outputs of the tools<br><br>
 Design decisions:<br>
@@ -18,7 +18,11 @@ JUDGMENT_FIELDS = [<br>
 ]<br><br>
 Improvements in reproducibility rates:<br>
 1. Without pointers 1 and 2, the reproducibility in the outputs: 75%
-2. With the changes done,reproducibility rates are about 92-93 %
+2. With the changes done,reproducibility rates are about 92-93 % <br><br>
+
+To run the tool: run main.py (after completing setup, view setup folder)
+
+
 
 
 
