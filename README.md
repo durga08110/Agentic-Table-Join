@@ -20,9 +20,14 @@ Improvements in reproducibility rates:<br>
 1. Without pointers 1 and 2, the reproducibility in the outputs: 75%
 2. With the changes done,reproducibility rates are about 88 % <br><br>
 
-To run the tool: run main.py (after completing setup, view setup folder)<br>
 Tested the model against: biomedical datasets from NYU VIDA's data-harmonization-benchmark<br>
-Embeddings model used: BAAI/bge-large-en-v1.5 (since tested this specifically with biomedical data)<br>
+Embeddings model used: BAAI/bge-large-en-v1.5 (since tested this specifically with biomedical data)<br><br>
+
+
+<b> <h3> STEPS TO SETUP AND RUN: </h3></b><br>
+Setup- see setup folder<br>
+To run- run main.py <br>
+
 
 
 
