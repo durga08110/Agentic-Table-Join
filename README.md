@@ -24,7 +24,7 @@ Tested the model against: biomedical datasets from NYU VIDA's data-harmonization
 Embeddings model used: BAAI/bge-large-en-v1.5 (since tested this specifically with biomedical data)<br><br>
 
 
-<b> <h3> STEPS TO SETUP AND RUN: </h3></b><br>
+<b> <h3> STEPS TO SETUP AND RUN: </h3></b>
 Setup- see setup folder<br>
 To run- run main.py <br>
 
