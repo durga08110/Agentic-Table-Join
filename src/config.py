@@ -12,11 +12,11 @@ def _env(name, default, cast=str):
 
 
 # ---- LLM -------------------------------------------------------------------
-MODEL_NAME = _env("JOIN_AGENT_MODEL", "gemini-3.5-flash-lite") # to change model name here
-TEMPERATURE = _env("JOIN_AGENT_TEMPERATURE", 0.0, float) #some of the lower models support this, higher frontier models ignore this setting
-GOOGLE_API_KEY=_env("GOOGLE_API_KEY",<<PLACE API KEY HERE>>) #to add API key here
+MODEL_NAME = _env("JOIN_AGENT_MODEL", "gemini-3.5-flash-lite")
+TEMPERATURE = _env("JOIN_AGENT_TEMPERATURE", 0.0, float)
+
 # ---- Input / output --------------------------------------------------------
-TABLE1_PATH = _env("TABLE1_PATH", "hdfs:///tmp/table1.csv") 
+TABLE1_PATH = _env("TABLE1_PATH", "hdfs:///tmp/table1.csv")
 TABLE2_PATH = _env("TABLE2_PATH", "hdfs:///tmp/table2.csv")
 OUTPUT_DIR = _env("OUTPUT_DIR", "outputs")
 CACHE_DIR = _env("CACHE_DIR", ".cache")
@@ -68,6 +68,10 @@ USE_COLUMN_DESCRIPTIONS = _env("USE_COLUMN_DESCRIPTIONS", True, bool)  # LLM glo
 DESC_BATCH = _env("DESC_BATCH", 80, int)
 DESCRIPTIONS_JSON_1 = _env("DESCRIPTIONS_JSON_1", "", str)             # optional {"column": "description"} files, e.g. the GDC data dictionary
 DESCRIPTIONS_JSON_2 = _env("DESCRIPTIONS_JSON_2", "", str)
+USE_RERANKER = _env("USE_RERANKER", True, bool)                        # cross-encoder rerank of names-only (MAP_ONLY) matches
+RERANK_MODEL = _env("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2", str)  # e.g. "BAAI/bge-reranker-base" for a stronger, heavier model
+RERANK_TOP_N = _env("RERANK_TOP_N", 2, int)                            # keep the N best-reranked MAP_ONLY targets per Table-1 column
+RERANK_IN_SUBPROCESS = _env("RERANK_IN_SUBPROCESS", True, bool)
 EMBED_IN_SUBPROCESS = _env("EMBED_IN_SUBPROCESS", True, bool)  # run the embedding model in a child process (keeps torch out of the notebook/Spark process)
 MAX_WORKERS = _env("MAX_WORKERS", 4, int)                # parallel tool calls inside a stage
 
