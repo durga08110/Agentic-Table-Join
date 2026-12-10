@@ -17,12 +17,12 @@ JUDGMENT_FIELDS = [<br>
     "join_cardinality_is_sane", (based on distinct ratio,value matching scores, join should be meaningful)<br>
 ]<br><br>
 Improvements in reproducibility rates:<br>
-1. Without pointers 1 and 2, the reproducibility in the outputs: 75%
+1. Without pointers 1 and 2, the reproducibility in the outputs: 60-65%
 2. With the changes done,reproducibility rates are about 88 % <br><br>
 
 Tested the model against: biomedical datasets from NYU VIDA's data-harmonization-benchmark<br>
 Embeddings model used: BAAI/bge-large-en-v1.5 (since tested this specifically with biomedical data)<br><br>
-
+Cross encoder used for reranking: ms-marco-MiniLM-L-6-v2
 
 <b> <h3> STEPS TO SETUP AND RUN: </h3></b>
 Setup- see setup folder<br>
